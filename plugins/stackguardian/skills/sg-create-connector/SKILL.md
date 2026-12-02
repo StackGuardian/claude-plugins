@@ -1,6 +1,6 @@
 ---
 name: sg-create-connector
-description: Guided flow for creating a StackGuardian connector (integration) with the create_connector tool — a cloud connector that workflows deploy through (AWS OIDC or IAM role with external id, Azure service principal with federated credentials or managed identity, GCP Workload Identity Federation, or static keys / client secret / service-account key) or a version-control connector that clones private repos (GitLab token, Bitbucket API or access token, Azure DevOps PAT or service principal, custom GitHub App / GitHub Enterprise). Walks the user through the cloud-side trust setup FIRST (OIDC provider, trust policy, federated credential, workload identity pool) with exact per-region values, then creates and tests the connector and hands back the reference for create_workflow / create_stack / update_workflow. Use when the user wants to connect a cloud account, subscription or project, set up AWS/Azure/GCP credentials, OIDC or a role for StackGuardian, connect GitLab/Bitbucket/Azure DevOps/a GitHub App, or when create_workflow / create_stack / create_policy reports that no suitable connector exists.
+description: Guided flow for creating a StackGuardian connector (integration) with the create_connector tool — a cloud connector that workflows deploy through (AWS OIDC or IAM role with external id, Azure service principal with federated credentials or managed identity, GCP Workload Identity Federation, or static keys) or a version-control connector that clones private repos (GitLab, Bitbucket, Azure DevOps PAT, custom GitHub App / GitHub Enterprise). Walks the user through the cloud-side trust setup FIRST (OIDC provider, trust policy, federated credential, workload identity pool) with exact per-region values, then creates and tests the connector and hands back the reference for create_workflow / create_stack / update_workflow. Use when the user wants to connect a cloud account, subscription or project, set up AWS/Azure/GCP credentials, OIDC or a role for StackGuardian, connect GitLab/Bitbucket/Azure DevOps/a GitHub App, or when create_workflow / create_stack / create_policy reports that no suitable connector exists.
 ---
 
 # Create Connector — Guided Flow
@@ -12,6 +12,10 @@ Follow the steps IN ORDER. Never surface parameter names like `roleArn`,
 `armClientId`, `gcpConfigFileContent` or `validateConnection`; speak of "the
 role ARN", "the client id", "the configuration file", "testing the
 connection". Fetch ids with tools; never ask the user to recall them.
+
+Before asking for anything, check that `create_connector` is in your tool
+list. If it is missing, say so and send the user to the dashboard's
+connectors page; never ask for a credential you have no tool to store.
 
 ## Step 0 — Reuse beats create
 
