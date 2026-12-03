@@ -1,8 +1,8 @@
 {
   "name": "stackguardian",
   "displayName": "StackGuardian",
-  "version": "1.1.3",
-  "description": "Connects Claude to your StackGuardian organization through the StackGuardian MCP server, with guided skills to create and update workflows, stacks, policies, roles and secrets, and to write StackGuardian Terraform.",
+  "version": "1.1.4",
+  "description": "Deploy Terraform and OpenTofu by asking Claude, with guardrails that block risky changes or wait for your approval before anything reaches your cloud. Find out why a deployment failed, keep secrets out of code and check your cloud posture. Powered by StackGuardian.",
   "author": {
     "name": "StackGuardian",
     "email": "support@stackguardian.io",
@@ -18,6 +18,9 @@
     "iac",
     "mcp",
     "policy",
+    "guardrails",
+    "approvals",
+    "deployment",
     "platform-engineering"
   ],
   "icon": "./icon.png",

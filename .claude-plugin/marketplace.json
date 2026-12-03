@@ -1,6 +1,6 @@
 {
   "name": "stackguardian",
-  "description": "StackGuardian plugins for Claude Code: the StackGuardian MCP server and skills for workflows, stacks, policies, roles, secrets and Terraform.",
+  "description": "Deploy infrastructure with guardrails from Claude Code: Terraform and OpenTofu deployments, approvals, policy guardrails and failed-run troubleshooting. Powered by StackGuardian.",
   "owner": {
     "name": "StackGuardian",
     "email": "support@stackguardian.io",
@@ -10,9 +10,9 @@
     {
       "name": "stackguardian",
       "source": "./plugins/stackguardian",
-      "description": "Run, debug and change StackGuardian workflows, stacks, policies, roles and secrets from Claude, and write StackGuardian Terraform.",
+      "description": "Deploy infrastructure with guardrails from Claude: ship Terraform and OpenTofu, require approvals, block risky changes and find out why a deployment failed.",
       "category": "devops",
-      "tags": ["stackguardian", "terraform", "opentofu", "iac", "platform-engineering", "cloud-governance"]
+      "tags": ["terraform", "opentofu", "iac", "guardrails", "deployment", "platform-engineering", "cloud-governance", "stackguardian"]
     }
   ]
 }

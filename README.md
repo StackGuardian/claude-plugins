@@ -1,10 +1,10 @@
-# StackGuardian plugins for Claude
+# Deploy infrastructure with guardrails, from Claude
 
-The official [StackGuardian](https://www.stackguardian.io) plugin marketplace for Claude Code.
+Ship Terraform and OpenTofu changes by asking Claude, with approvals and policy guardrails before anything reaches your cloud. This is the official plugin marketplace from [StackGuardian](https://www.stackguardian.io), which runs and governs the deployments.
 
 | Plugin | What it does |
 | --- | --- |
-| [`stackguardian`](plugins/stackguardian) | Connects Claude to your StackGuardian organization through the StackGuardian MCP server, with guided skills for workflows, stacks, policies, roles, secrets and StackGuardian Terraform. |
+| [`stackguardian`](plugins/stackguardian) | Deploy infrastructure with guardrails from Claude: ship Terraform and OpenTofu, require approvals, block risky changes and find out why a deployment failed. |
 
 ## Install
 
