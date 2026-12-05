@@ -1,6 +1,8 @@
-# StackGuardian
+# Deploy infrastructure with guardrails
 
-Work with [StackGuardian](https://www.stackguardian.io) from Claude. Ask in plain language why a run failed, deploy a template, change a workflow, add a guardrail or check your cloud posture. The plugin connects Claude to your organization through the StackGuardian MCP server and adds skills that walk Claude through multi-step changes, asking you at each decision instead of guessing.
+Ask Claude in plain language to deploy Terraform or OpenTofu, require approval before changes are applied, block risky changes, find out why a deployment failed or check your cloud posture. Skills walk Claude through each multi-step change and ask you at every decision instead of guessing.
+
+[StackGuardian](https://www.stackguardian.io) runs and governs the deployments. The plugin connects Claude to your StackGuardian organization through its MCP server.
 
 ## Set up
 
@@ -21,34 +23,34 @@ The same server works in claude.ai chat and Cowork: add `https://api.app.stackgu
 
 ## What you can ask
 
-| Area | For example |
+| To | Ask, for example |
 | --- | --- |
-| Workflows and runs | "Why did the last run of `prod-vpc` fail?" · "Start a new run of `prod-vpc`" |
-| Approvals | "Approve the run of `prod-vpc` that's waiting for approval" |
-| Templates | "Find a StackGuardian template for an S3 bucket" |
-| Stacks and policies | "Which stacks have drift?" · "Which stacks have no policy attached?" |
-| Secrets and connectors | "Is our AWS connector still authenticating?" |
-| Cloud inventory and posture | "What are our ten most misconfigured AWS resources?" |
+| Fix a failed deployment | "Why did the last run of `prod-vpc` fail?" · "Start a new run of `prod-vpc`" |
+| Approve changes before they apply | "Approve the run of `prod-vpc` that's waiting for approval" |
+| Start from a proven template | "Find a StackGuardian template for an S3 bucket" |
+| Catch drift and ungoverned changes | "Which stacks have drift?" · "Which stacks have no policy attached?" |
+| Keep cloud access working | "Is our AWS connector still authenticating?" |
+| Check your cloud posture | "What are our ten most misconfigured AWS resources?" |
 
 Tools that create, change, run or delete things act on your real organization. Claude asks before each such tool call, so read what it is about to do before you approve it.
 
 ## Skills
 
-| Skill | Use it to |
+| To | Skill |
 | --- | --- |
-| `sg-create-workflow` | Create a workflow from a StackGuardian template or your own git repository |
-| `sg-update-workflow` | Change an existing workflow's settings; only what you change is touched |
-| `sg-upgrade-workflow` | Move a workflow to another template revision, with a dry run first |
-| `sg-create-stack` | Create a stack of workflows deployed together from a stack template |
-| `sg-create-policy` | Add a guardrail that blocks, warns on or requires approval for changes |
-| `sg-manage-roles` | Create, change or delete custom roles |
-| `sg-manage-secrets` | Store, rotate or delete vault secrets and use them in workflows |
-| `sg-create-connector` | Create a cloud or version-control connector that workflows deploy through |
-| `sg-manage-connectors` | Inspect, test, update, scan or delete an existing connector |
-| `sg-troubleshoot-connector` | Find out why a connector or a run that uses it is failing |
-| `sg-writing-stackguardian-workflow-terraform` | Write or debug StackGuardian provider Terraform for workflows |
-| `sg-writing-stackguardian-workflow-group-terraform` | Write or debug Terraform for workflow groups |
-| `sg-writing-stackguardian-policy-terraform` | Write or debug Terraform for policies |
+| Create a workflow from a StackGuardian template or your own git repository | `sg-create-workflow` |
+| Change an existing workflow's settings; only what you change is touched | `sg-update-workflow` |
+| Move a workflow to another template revision, with a dry run first | `sg-upgrade-workflow` |
+| Create a stack of workflows deployed together from a stack template | `sg-create-stack` |
+| Add a guardrail that blocks, warns on or requires approval for changes | `sg-create-policy` |
+| Create, change or delete custom roles | `sg-manage-roles` |
+| Store, rotate or delete vault secrets and use them in workflows | `sg-manage-secrets` |
+| Create a cloud or version-control connector that workflows deploy through | `sg-create-connector` |
+| Inspect, test, update, scan or delete an existing connector | `sg-manage-connectors` |
+| Find out why a connector or a run that uses it is failing | `sg-troubleshoot-connector` |
+| Write or debug StackGuardian provider Terraform for workflows | `sg-writing-stackguardian-workflow-terraform` |
+| Write or debug Terraform for workflow groups | `sg-writing-stackguardian-workflow-group-terraform` |
+| Write or debug Terraform for policies | `sg-writing-stackguardian-policy-terraform` |
 
 Start one with `/stackguardian:sg-create-workflow` and so on, or just describe the task and Claude picks the matching skill.
 
