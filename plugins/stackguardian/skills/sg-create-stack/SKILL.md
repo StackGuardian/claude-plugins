@@ -63,7 +63,11 @@ step (Step F).
    - **Create a new group**: pass `createNewWorkflowGroup=true` ONLY when the
      user explicitly asks for a brand-new group. Note the platform would
      silently create a mistyped group on stack create — that is why the tool
-     refuses an unknown group unless this flag is set.
+     refuses an unknown group unless this flag is set. With the flag the tool
+     creates the group itself (top-level, or the last segment of a nested
+     path whose parents exist; letters, digits, `-`, `_` only). For a missing
+     parent chain, call `create_workflow_group(createParents=true)` first,
+     after the user confirms every new group.
    - **Browse in the dev portal**: share the workflow-groups page —
      `https://app.stackguardian.io/orchestrator/orgs/<org>?tab=workflowGroups`.
    This step is mandatory — never call `create_stack` without a
