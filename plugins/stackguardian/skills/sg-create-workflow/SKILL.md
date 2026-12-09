@@ -123,7 +123,13 @@ into the other:
      the id is what every later call (update/run/delete) needs, so carry
      the id forward. Never invent a group name.
    - **Create a new group**: pass `createNewWorkflowGroup=true` ONLY when the
-     user explicitly asks for a brand-new group.
+     user explicitly asks for a brand-new group, after confirming its exact
+     path. The tool creates the group itself: a top-level name, or the LAST
+     segment of a nested path whose parents already exist. Each new segment
+     must be letters, digits, `-` or `_`. A missing parent is refused; to
+     build a chain (`PROD/eu-west-1` with no `PROD`), first call
+     `create_workflow_group(wfGrp=..., createParents=true)` after the user
+     confirms every new group, then create the workflow in it.
    - **Browse in the dev portal**: share the workflow-groups page —
      `https://app.stackguardian.io/orchestrator/orgs/<org>?tab=workflowGroups`.
    This step is mandatory — never call `create_workflow` without a
