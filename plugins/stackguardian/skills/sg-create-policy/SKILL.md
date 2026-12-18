@@ -88,8 +88,18 @@ an optional description and tags. Before calling `create_policy`, check
 approvers, numberOfApprovalsRequired)`.
 
 Relay the response's `summary` sentences and `warnings` to the user in
-plain language. On an error with an `available*` list, present the options
-and re-call — never guess.
+plain language, then give the new policy's link as
+`[<policy name>](<url>)`: the `url` in the response (Kyro adds it). With
+none, `get_orchestrator_resource_by_id(parentId="/orgs/<org>",
+resourceId=<policyId>)` may give one; it can miss a policy for about two
+minutes after it is created, which does not mean the create failed. Never
+build a link yourself; no `url`, no link. Say where it applies (its
+scope) and that it takes effect from those workflows' next run. The policy
+holds its own scope, so it does not show in a workflow's own policy list,
+and that is expected.
+
+On an error with an `available*` list, present the options and re-call —
+never guess.
 
 ## Adjusting a policy later
 
