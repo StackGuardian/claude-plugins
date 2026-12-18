@@ -1,6 +1,6 @@
 ---
 name: sg-manage-connectors
-description: Guided flow for managing an existing StackGuardian connector (integration) with get_connector, authenticate_integration, update_connector, trigger_connector_discovery_scan and delete_connector. Covers inspecting a connector (auth method, which credentials are set, last test result, discovery), testing it, editing it (rename, description, tags, context tags, role ARN, tenant / subscription / client id, session duration, GitLab / Azure DevOps / GitHub Enterprise URLs), rotating a credential (AWS access key, Azure client secret, GCP service-account key, GitLab / Bitbucket / Azure DevOps token, GitHub App private key / client secret / webhook secret), enabling, disabling or re-scoping cloud inventory discovery and starting a discovery scan, and deleting a connector after an impact report of the workflows, stacks, runner groups, templates and policies that use it. Use when the user wants to edit, rename, retag, rotate, re-key, update, test, check or delete a connector or integration, switch its role ARN or tenant, turn discovery on or off, scan a cloud account now, or asks "what uses this connector".
+description: Guided flow for managing an existing StackGuardian connector (integration) with get_connector, authenticate_integration, update_connector, trigger_connector_discovery_scan and delete_connector. Covers inspecting a connector (auth method, which credentials are set, last test result, discovery), testing it, editing it (rename, description, tags, context tags, role ARN, tenant / subscription / client id, session duration, GitLab / Azure DevOps / GitHub Enterprise URLs), rotating a credential (access keys, client secrets, VCS tokens, GitHub App keys), enabling, disabling or re-scoping cloud inventory discovery and starting a discovery scan, and deleting a connector after an impact report of the workflows, stacks, runner groups, templates and policies that use it. Use when the user wants to edit, rename, retag, rotate, re-key, update, test, check or delete a connector or integration, switch its role ARN or tenant, turn discovery on or off, scan a cloud account now, or asks "what uses this connector".
 ---
 
 # Manage Connectors — Guided Flow
@@ -18,6 +18,13 @@ Never surface parameter or field names (`connectorId`, `config`,
 `confirmDelete`...) to the user. Speak of "the connector", "the role ARN",
 "the client secret", "testing the connection", "confirming the delete".
 Fetch ids with tools; never ask the user to recall them.
+
+Editing, rotating, discovery and deleting call `update_connector`,
+`trigger_connector_discovery_scan` and `delete_connector`. Before any of
+those steps, check the tool is in your tool list. If it is missing, say so
+and give the user the change to make in the dashboard; never ask for a
+credential you have no tool to store. Inspecting and testing need only read
+tools.
 
 ## Step A — Find and inspect
 

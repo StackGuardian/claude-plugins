@@ -21,6 +21,10 @@ Rules for the whole flow:
   `create_workflow_run` as the action the user can approve.
 - `authenticate_integration` is a live check that also rewrites the stored
   status. Call it once per diagnosis and once after a fix — never in a loop.
+- The fixes call `update_connector`, and sometimes `create_connector` or
+  `update_workflow`. If the one you need is not in your tool list, give the
+  user the exact change to make in the dashboard instead; never ask for a
+  credential you have no tool to store.
 
 ## Step 1 — Get the error
 

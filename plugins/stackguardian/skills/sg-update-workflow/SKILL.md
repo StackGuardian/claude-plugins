@@ -159,6 +159,15 @@ Ask the user what they want to change, then build ONLY those parameters:
   `source` instead — see below.)
   Changing inputs on the current template does not pull in new defaults, so
   only the values the user names change.
+- **Change only the git credential** (`gitAuthRef`) — a VCS connector
+  `/integrations/<id>` or a `/secrets/<name>` token for the workflow's current
+  git source. The repo, ref, folder, inputs and every other setting stay as
+  stored. Use it when the source's VCS connector was deleted or stopped
+  authenticating; `source` would replace the whole source instead. Not on a
+  template source, and not with `source` or `upgradeMode`.
+- **Change only the branch or folder** (`gitRef`, `gitWorkingDir`) of the
+  workflow's current git source. Everything else in the source stays as
+  stored. Not on a template source, and not with `source` or `upgradeMode`.
 - **Change the source** (`source`) — a full `{"type": "template", ...}` or
   `{"type": "git", ...}` object (same shape as `create_workflow`). This
   re-points the workflow's IaC. WARNING: changing the source of a live workflow
